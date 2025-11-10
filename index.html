@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ghi âm & Dự đoán Label</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; }
+    button { margin-right: 8px; padding: 8px 12px; }
+    #status { margin-top: 8px; color: #555; }
+    #result { font-weight: 700; }
+    #debug { background: #111; color: #0f0; padding: 10px; white-space: pre-wrap; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h2>🎙️ Ghi âm và gửi đến FastAPI</h2>
+
+  <button id="startBtn">Bắt đầu thu</button>
+  <button id="stopBtn" disabled>Dừng thu</button>
+  <button id="sendBtn" disabled>Gửi đến API</button>
+
+  <p id="status"></p>
+  <p><strong>Label dự đoán:</strong> <span id="result">—</span></p>
+  <audio id="player" controls style="display:none"></audio>
+
+  <h3>🛠 Debug</h3>
+  <pre id="debug">Chưa gửi request…</pre>
+
+  <script>
+    let mediaRecorder;
+    let audioChunks = [];
+    let audioBlob;
+    let mimeType = "audio/wav"; // mặc định wav
+
+    const startBtn = document.getElementById("startBtn");
+    const stopBtn  = document.getElementById("stopBtn");
+    const sendBtn  = document.getElementById("sendBtn");
+    const statusEl = document.getElementById("status");
+    const resultEl = document.getElementById("result");
+    const player   = document.getElementById("player");
+    const debugEl  = document.getElementById("debug");
+
+    startBtn.addEventListener("click", async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+        if (!MediaRecorder.isTypeSupported("audio/wav")) {
+          mimeType = "audio/webm"; // fallback
+        }
+
+        mediaRecorder = new MediaRecorder(stream, { mimeType });
+        audioChunks = [];
+
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          audioBlob = new Blob(audioChunks, { type: mimeType });
+          player.src = URL.createObjectURL(audioBlob);
+          player.style.display = "block";
+          statusEl.textContent = "✅ Đã thu âm xong.";
+          sendBtn.disabled = false;
+        };
+
+        mediaRecorder.start();
+        statusEl.textContent = "🎙️ Đang thu...";
+        startBtn.disabled = true;
+        stopBtn.disabled  = false;
+      } catch (err) {
+        alert("Không thể truy cập micro: " + err);
+      }
+    });
+
+    stopBtn.addEventListener("click", () => {
+      mediaRecorder.stop();
+      startBtn.disabled = false;
+      stopBtn.disabled  = true;
+      statusEl.textContent = "⏹️ Đã dừng thu.";
+    });
+
+    sendBtn.addEventListener("click", async () => {
+      const formData = new FormData();
+      const ext = mimeType.includes("wav") ? "wav" : "webm";
+      formData.append("file", audioBlob, "recording." + ext);
+
+      statusEl.textContent = "⏳ Đang gửi lên server...";
+      resultEl.textContent = "—";
+      debugEl.textContent  = "Đang chờ phản hồi…";
+
+      try {
+        const res = await fetch("http://localhost:8000/predict", { method: "POST", body: formData });
+        const ct  = res.headers.get("content-type") || "";
+        const raw = await res.text();                      // đọc RAW để debug
+
+        // In thông tin thô
+        debugEl.textContent = `HTTP ${res.status}\nContent-Type: ${ct}\n\nRAW:\n${raw}`;
+
+        // Parse JSON an toàn
+        let data;
+        try { data = JSON.parse(raw); }
+        catch (e) {
+          statusEl.textContent = "❌ Không parse được JSON. Xem RAW phía trên.";
+          console.error("JSON parse error:", e);
+          return;
+        }
+
+        // Log/hiển thị keys để biết API trả gì
+        const keys = Object.keys(data);
+        debugEl.textContent += `\n\nPARSED KEYS: ${keys.join(", ")}`;
+
+        // Lấy label: ưu tiên label_chim, fallback best_label
+        // Lấy top-1
+        const best = data.topk?.[0];  // phần tử đầu tiên trong mảng topk
+        const label = best?.label ?? "Không có";
+        const prob  = best?.prob ?? 0;
+
+        resultEl.textContent = `✅ Kết quả: ${label} (${(prob*100).toFixed(2)}%)`;
+        statusEl.textContent = `⏱ Nhận diện trong: ${data.timing_ms?.total ?? "?"} ms`;
+
+
+      } catch (err) {
+        statusEl.textContent = "❌ Lỗi gửi/nhận: " + err;
+        debugEl.textContent += `\n\nERROR: ${err}`;
+      }
+    });
+  </script>
+</body>
+</html>

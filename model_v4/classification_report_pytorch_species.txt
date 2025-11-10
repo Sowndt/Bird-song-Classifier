@@ -1,0 +1,52 @@
+                                                              precision    recall  f1-score   support
+
+                                         Bac_ma-_Se_da_train       1.00      0.99      0.99       287
+                                      Bac_ma_bung_vang_train       1.00      1.00      1.00       287
+                                            Bach_Thanh_train       0.99      0.99      0.99       287
+                                                Bo_cau_train       0.99      1.00      1.00       287
+                        Boi_ca_nho_-_Chai_chai_-_Sa_Sa_train       1.00      1.00      1.00       287
+                                              Chao_mao_train       1.00      1.00      1.00       287
+                                        Cheo_beo_xam_1_train       0.98      0.99      0.98       287
+                                       Chich_Choe_than_train       1.00      1.00      1.00       287
+Chich_bong_lau-_Chien_chien_dong_hung-_Chien_chien_xam_train       1.00      1.00      1.00       287
+                           Chich_choe_dat_-_Se_bui_den_train       1.00      1.00      1.00       287
+                                        Chich_choe_lua_train       0.99      1.00      1.00       287
+                                  Chich_lau-_Chich_say_train       1.00      1.00      1.00       287
+                                        Chich_may_vang_train       1.00      1.00      1.00       287
+                                         Chim_hoet_den_train       1.00      1.00      1.00       287
+                          Chim_sau_xanh_-_Chich_bong_1_train       1.00      1.00      1.00       287
+                                               Chim_se_train       1.00      1.00      1.00       287
+                                      Co_bo-_Quai_Quai_train       1.00      1.00      1.00       287
+                                                Cu_gay_train       1.00      1.00      1.00       287
+                                               Cu_ngoi_train       1.00      1.00      1.00       287
+                                         Cu_roc_dau_do_train       1.00      1.00      1.00       287
+                                                Cu_van_train       1.00      1.00      1.00       287
+                    Di_cam_-_Ri_den_-_Se_dong_mo_trang_train       1.00      1.00      1.00       287
+                              Di_da_-_se_dong_nguc_vay_train       1.00      1.00      1.00       287
+                                 Di_dau_den-_Ri_ao_gia_train       1.00      1.00      1.00       287
+                                              Diec_xam_train       1.00      1.00      1.00       287
+                                             Go_kien_1_train       1.00      1.00      1.00       287
+                                                Hoa_mi_train       1.00      0.99      0.99       287
+                              Hoet_lua-Sao_dat_dau_cam_train       1.00      1.00      1.00       287
+                                            Hut_mat_do_train       1.00      1.00      1.00       287
+                                      Hut_mat_hong_tim_train       1.00      1.00      1.00       287
+                                          Khuou_bac_ma_train       1.00      1.00      1.00       287
+        Khuou_vang-_Hoanh_Hoanh_vang-_Bong_lau_tai_van_train       1.00      1.00      1.00       287
+                                    Phuong_hoang_dat_1_train       1.00      1.00      1.00       287
+                                                  Quoc_train       1.00      0.99      1.00       287
+                                               Sao_nau_train       1.00      1.00      1.00       287
+                          Sao_sau_dau_trang_-_Sao_Sanh_train       1.00      1.00      1.00       287
+               Sau_lac-_Sau_lua-_Chien_chien_bung_hung_train       1.00      1.00      1.00       287
+                               Trau_xanh_-_Trau_trau_1_train       1.00      1.00      1.00       287
+                                                 Vac_1_train       1.00      1.00      1.00       287
+                                      Vang_anh_gay_den_train       1.00      1.00      1.00       287
+                                         Vanh_khuyen_1_train       1.00      1.00      1.00       287
+                                        chia_voi_trang_train       1.00      1.00      1.00       287
+                                         chim_cheo_beo_train       1.00      0.99      0.99       287
+                                        chim_hoang_yen_train       1.00      1.00      1.00       287
+                          chim_yen_nha-_yen_malaysia_1_train       0.99      1.00      1.00       287
+                             nhan_nau-_nhan_bung_trang_train       1.00      1.00      1.00       287
+
+                                                    accuracy                           1.00     13202
+                                                   macro avg       1.00      1.00      1.00     13202
+                                                weighted avg       1.00      1.00      1.00     13202

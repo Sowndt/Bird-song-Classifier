@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydub
+python-multipart
+numpy
+scipy
+soundfile
+python-multipart
+onnxruntime
+joblib
+scikit-learn

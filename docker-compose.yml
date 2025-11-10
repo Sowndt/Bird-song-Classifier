@@ -1,0 +1,20 @@
+version: "3.8"
+services:
+  api:
+    build: .
+    image: bird-api:cpu
+    ports:
+      - "8000:8000"
+#    environment:
+#      # Giữ cache TF Hub giữa các lần khởi động
+#      TFHUB_CACHE_DIR: /cache/tfhub
+#      # (tuỳ chọn) đổi handle nếu muốn
+#      PERCH_HANDLE: "https://www.kaggle.com/models/google/bird-vocalization-classifier/tensorFlow2/perch_v2_cpu/1"
+#      # Đường dẫn head & stats/labels trong container
+#      HEAD_ONNX_PATH: "/models/head_model.onnx"
+#      LABEL_MAP_JSON: "/models/label_mapping.json"
+#      NORM_STATS_JSON: "/models/standardize_stats.json"
+    volumes:
+      - ./cache:/cache
+#      - ./models:/models
+    restart: unless-stopped
